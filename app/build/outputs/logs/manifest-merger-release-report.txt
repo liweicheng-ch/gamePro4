@@ -1,0 +1,69 @@
+-- Merging decision tree log ---
+manifest
+ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:1-23:12
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:1-23:12
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:1-23:12
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:1-23:12
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:1-23:12
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:1-23:12
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:1-23:12
+	package
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:3:5-34
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:1-23:12
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:1-23:12
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:2:11-69
+application
+ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:5:5-21:19
+	android:label
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:8:9-41
+	android:hardwareAccelerated
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:9:9-43
+	android:icon
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:7:9-43
+	android:allowBackup
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:6:9-35
+	android:theme
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:10:9-52
+activity#com.kidsbrain.games.MainActivity
+ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:11:9-20:20
+	android:screenOrientation
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:15:13-49
+	android:exported
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:13:13-36
+	android:configChanges
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:14:13-74
+	android:name
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:12:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:16:13-19:29
+action#android.intent.action.MAIN
+ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:17:17-69
+	android:name
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:17:25-66
+category#android.intent.category.LAUNCHER
+ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:18:17-77
+	android:name
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:18:27-74
+uses-sdk
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+		ADDED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+		INJECTED from F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml

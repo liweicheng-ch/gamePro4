@@ -1,0 +1,6 @@
+com/kidsbrain/games/MainActivity.java
+ com.kidsbrain.games.MainActivity
+ com.kidsbrain.games.MainActivity$1
+ com.kidsbrain.games.MainActivity$AndroidBridge
+com/kidsbrain/games/BuildConfig.java
+ com.kidsbrain.games.BuildConfig

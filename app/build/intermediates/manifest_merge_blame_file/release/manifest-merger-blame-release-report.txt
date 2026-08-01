@@ -1,0 +1,48 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.kidsbrain.games"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+8-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+9        android:targetSdkVersion="30" />
+9-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml
+10
+11    <application
+11-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:5:5-21:19
+12        android:allowBackup="true"
+12-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:6:9-35
+13        android:hardwareAccelerated="true"
+13-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:9:9-43
+14        android:icon="@mipmap/ic_launcher"
+14-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:7:9-43
+15        android:label="@string/app_name"
+15-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:8:9-41
+16        android:theme="@style/Theme.KidsBrainGames" >
+16-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:10:9-52
+17        <activity
+17-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:11:9-20:20
+18            android:name="com.kidsbrain.games.MainActivity"
+18-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:12:13-41
+19            android:configChanges="orientation|screenSize|keyboardHidden"
+19-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:14:13-74
+20            android:exported="true"
+20-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:13:13-36
+21            android:screenOrientation="portrait" >
+21-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:15:13-49
+22            <intent-filter>
+22-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:16:13-19:29
+23                <action android:name="android.intent.action.MAIN" />
+23-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:17:17-69
+23-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:17:25-66
+24
+25                <category android:name="android.intent.category.LAUNCHER" />
+25-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:18:17-77
+25-->F:\code\gamePro\androidPro\app\src\main\AndroidManifest.xml:18:27-74
+26            </intent-filter>
+27        </activity>
+28    </application>
+29
+30</manifest>

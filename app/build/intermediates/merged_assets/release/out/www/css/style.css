@@ -1,0 +1,234 @@
+/* ===== 思维乐园 全局样式 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root {
+  --primary-yellow: #FFD93D;
+  --primary-blue: #6BCB77;
+  --primary-pink: #FF6B6B;
+  --bg-gradient-start: #FFF8E7;
+  --bg-gradient-end: #FDE2E4;
+}
+
+#app { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+.hidden { display: none !important; }
+
+/* 渐变背景切换：通过 body class 驱动不同主题 */
+body {
+  background: linear-gradient(160deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  transition: background 0.8s ease;
+}
+body.theme-blue   { background: linear-gradient(160deg, #E3F2FD, #BBDEFB); }
+body.theme-green  { background: linear-gradient(160deg, #E8F5E9, #C8E6C9); }
+body.theme-orange { background: linear-gradient(160deg, #FFF3E0, #FFE0B2); }
+body.theme-purple { background: linear-gradient(160deg, #F3E5F5, #E1BEE7); }
+body.theme-pink   { background: linear-gradient(160deg, #FCE4EC, #F8BBD0); }
+
+/* ===== 粒子层 ===== */
+#fx-layer {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999;
+}
+
+/* ===== 引导小手 ===== */
+#guide-hand {
+  position: fixed; z-index: 9998; font-size: 60px;
+  pointer-events: none; display: none;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+  opacity: 0.85;
+}
+#guide-hand.tapping { animation: guideTap 0.9s ease-in-out infinite; }
+@keyframes guideTap {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(22px) scale(0.95); }
+  60% { transform: translateY(22px) scale(0.95); }
+}
+
+/* ===== 主页 ===== */
+#home-screen { width: 100%; height: 100%; overflow: hidden; position: relative; }
+#home-title {
+  text-align: center; font-size: 11vmin; padding-top: 5vmin;
+  animation: float 3s ease-in-out infinite;
+}
+#home-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 2vmin; padding: 3vmin 4vmin; justify-items: center; align-items: start;
+}
+.home-card {
+  width: 15vmin; max-width: 82px; text-align: center; cursor: pointer;
+  animation: bounce-in 0.5s ease backwards;
+}
+.home-card .icon-circle {
+  width: 100%; aspect-ratio: 1/1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7vmin;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12), inset 0 -4px 0 rgba(0,0,0,0.06);
+  transition: transform 0.15s ease;
+  border: 4px solid var(--card-color);
+}
+.home-card:active .icon-circle { transform: scale(0.9); }
+.home-card.completed .icon-circle { box-shadow: 0 0 0 4px #FFD700, 0 0 18px rgba(255,215,0,0.8); }
+.home-card .stars { font-size: 2.6vmin; margin-top: 1vmin; }
+.home-card .progress { font-size: 2.4vmin; color: #888; margin-top: 0.3vmin; }
+#home-footer { text-align: center; font-size: 3vmin; color: #aaa; padding-bottom: 2vmin; }
+
+/* ===== 游戏页 ===== */
+#game-screen { width: 100%; height: 100%; display: flex; flex-direction: column; }
+#top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 2vmin 3vmin; flex: 0 0 auto;
+}
+.top-btn {
+  width: 12vmin; max-width: 56px; aspect-ratio: 1/1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6vmin; border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  cursor: pointer; transition: transform 0.15s;
+}
+.top-btn:active { transform: scale(0.88); }
+#level-display { font-size: 5.5vmin; font-weight: bold; color: #5a4a2a; }
+#energy-bar { display: flex; gap: 0.7vmin; }
+.energy-cell {
+  width: 3.4vmin; height: 5vmin; max-width: 16px; max-height: 26px;
+  border-radius: 4px; background: #e8e2d4;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.08);
+  transition: background 0.3s;
+}
+.energy-cell.on { background: var(--primary-blue); }
+.energy-cell.on.mid { background: var(--primary-yellow); }
+.energy-cell.on.high { background: var(--primary-pink); }
+.energy-cell.flash { animation: cellFlash 0.5s ease; }
+@keyframes cellFlash {
+  0% { filter: brightness(2); transform: scale(1.3); }
+  100% { filter: brightness(1); transform: scale(1); }
+}
+
+#game-container {
+  flex: 1 1 auto; width: 100%;
+  overflow: hidden; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+/* ===== 通用动画类（所有游戏共用） ===== */
+.breathe { animation: breathe 1.2s ease-in-out infinite; }
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
+
+.shake { animation: shake 0.45s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-8px) rotate(-4deg); }
+  40% { transform: translateX(8px) rotate(4deg); }
+  60% { transform: translateX(-6px) rotate(-3deg); }
+  80% { transform: translateX(6px) rotate(3deg); }
+}
+
+.bounce-in { animation: bounce-in 0.5s ease backwards; }
+@keyframes bounce-in {
+  0% { opacity: 0; transform: translateY(50px) scale(0.8); }
+  60% { transform: translateY(-6px) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pop { animation: pop 0.35s ease; }
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.float { animation: float 2.5s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.spin-win { animation: spin-win 1s ease; }
+@keyframes spin-win {
+  0% { transform: rotate(0) scale(1); }
+  50% { transform: rotate(180deg) scale(1.35); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes flyToPlate {
+  0% { transform: scale(1) translate(0, 0); opacity: 1; }
+  100% { transform: scale(0.4) translate(0, -60px); opacity: 0.9; }
+}
+@keyframes bouncePlate {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.12) translateY(-6px); }
+  70% { transform: scale(1.05) translateY(2px); }
+}
+
+/* 关卡过渡：容器淡入 */
+.level-enter { animation: levelEnter 0.6s ease; }
+@keyframes levelEnter {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ===== 庆祝层 ===== */
+#celebrate-layer {
+  position: fixed; inset: 0; z-index: 9000;
+  background: linear-gradient(160deg, #FFD700, #FF6B00);
+  display: flex; align-items: center; justify-content: center;
+}
+#celebrate-content { text-align: center; }
+#celebrate-content .big-emoji {
+  font-size: 20vmin; display: block;
+  animation: celebrateSpin 1.6s ease infinite;
+}
+#celebrate-content .trophy {
+  font-size: 16vmin; display: block; margin-top: 2vmin;
+  animation: float 2s ease-in-out infinite;
+}
+#celebrate-content .stars-line { font-size: 8vmin; margin-top: 3vmin; letter-spacing: 2vmin; }
+@keyframes celebrateSpin {
+  0%, 100% { transform: rotate(-6deg) scale(1); }
+  50% { transform: rotate(6deg) scale(1.15); }
+}
+
+/* 星星雨 */
+.star-rain {
+  position: fixed; top: -6vmin; z-index: 9500; pointer-events: none;
+  animation: starFall linear forwards;
+}
+@keyframes starFall {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(120vh) rotate(360deg); opacity: 0.6; }
+}
+
+/* 撒花纸屑 */
+.confetti {
+  position: fixed; top: -4vmin; z-index: 9501; pointer-events: none;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0); opacity: 1; }
+  100% { transform: translateY(125vh) rotate(720deg); opacity: 0.7; }
+}
+
+/* 通用点击卡片 */
+.card {
+  background: #fff; border-radius: 18px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform 0.15s;
+  border: 3px solid transparent;
+}
+.card:active { transform: scale(0.92); }
+

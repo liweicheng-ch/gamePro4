@@ -1,0 +1,323 @@
+/* ===== 游戏1：颜色分类 ===== */
+.cs-hint {
+  width: 80px; height: 80px; border-radius: 50%;
+  margin: 2vmin auto;
+  flex: 0 0 auto;
+}
+.cs-plate {
+  width: min(36vw, 160px); height: min(36vw, 160px);
+  border: 4px dashed #ccc; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #fef9f0;
+  margin: 2vmin auto;
+  flex: 0 0 auto;
+  font-size: 60px;
+}
+.cs-plate-food { font-size: 56px; }
+.cs-plate-food.cs-fly { animation: flyToPlate 0.4s ease-out; }
+.cs-plate.cs-bounce { animation: bouncePlate 0.5s ease; }
+.cs-row {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 3vmin; padding: 3vmin; margin-top: 2vmin;
+}
+.cs-card {
+  width: 22vmin; max-width: 100px; height: 22vmin; max-height: 100px;
+  font-size: 10vmin; border-radius: 16px;
+}
+
+/* ===== 游戏2：影子配对 ===== */
+.sm-layout { display: flex; gap: 4vmin; padding: 2vmin; width: 92%; max-width: 520px; }
+.sm-shadow-area {
+  flex: 1; aspect-ratio: 1/1;
+  background: #f0f0f0; border-radius: 24px;
+  display: flex; align-items: center; justify-content: center;
+  border: 4px solid #ddd;
+  overflow: hidden;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.sm-shadow-area.sm-flash-red { background: #FFCDD2; box-shadow: 0 0 30px #FF6B6B; }
+.sm-shadow-emoji {
+  font-size: 13vmin;
+  filter: brightness(0) contrast(2);
+  transition: filter 0.4s;
+}
+.sm-shadow-emoji.partial {
+  font-size: 22vmin;
+  transform: translateY(-6vmin);
+  overflow: hidden;
+}
+.sm-options {
+  flex: 1.4; display: flex; flex-direction: column;
+  gap: 2vmin; justify-content: center;
+}
+.sm-animal-card {
+  padding: 2vmin; font-size: 9vmin;
+  border-radius: 16px; min-height: 12vmin;
+}
+
+/* ===== 游戏3：记忆翻牌 ===== */
+.mm-hint { font-size: 7vmin; padding: 1.5vmin; min-height: 9vmin; }
+.mm-grid {
+  display: grid; gap: 2vmin; padding: 2vmin;
+  width: min(84vw, 360px);
+  perspective: 600px;
+}
+.mm-card {
+  aspect-ratio: 1/1; border-radius: 12px;
+  background: linear-gradient(145deg, #FFB74D, #FF9800);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8vmin; cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transition: transform 0.35s, box-shadow 0.3s;
+  position: relative;
+  transform-style: preserve-3d;
+}
+.mm-card .mm-front, .mm-card .mm-back {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  backface-visibility: hidden;
+  border-radius: 12px;
+}
+.mm-card .mm-front { background: #fff; transform: rotateY(180deg); }
+.mm-card .mm-back { background: linear-gradient(145deg, #FFB74D, #FF9800); }
+.mm-card.flipped { transform: rotateY(180deg); }
+.mm-card.mm-ok { box-shadow: 0 0 18px #6BCB77; }
+.mm-card.mm-wrong { box-shadow: 0 0 22px #FF6B6B; animation: shake 0.4s ease; }
+.mm-card.mm-win { animation: mmWin 0.6s ease; }
+@keyframes mmWin {
+  0%, 100% { transform: rotateY(180deg) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.15); }
+}
+
+/* ===== 游戏4：找不同 ===== */
+.fd-layout { display: flex; align-items: center; gap: 2vmin; padding: 1vmin; }
+.fd-grid {
+  display: grid; gap: 2px; background: #fff;
+  padding: 5px; border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.fd-cell {
+  aspect-ratio: 1/1; width: min(8.5vmin, 44px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: min(4.6vmin, 22px);
+  background: #fafafa; border-radius: 4px;
+  transition: background 0.2s;
+}
+.fd-cell.clickable { cursor: pointer; }
+.fd-cell.fd-found { background: #C8E6C9; animation: pop 0.4s ease; }
+.fd-cell.fd-found::after {
+  content: '⭕'; position: absolute; font-size: min(6vmin, 30px);
+  color: #E53935; animation: spin-win 1s ease;
+}
+.fd-zoom { font-size: 6vmin; }
+.fd-counter { font-size: 4.5vmin; padding: 2vmin; color: #555; }
+.fd-counter .fd-total { color: #aaa; }
+
+/* ===== 游戏5：走迷宫 ===== */
+.mz-wrap { display: flex; flex-direction: column; align-items: center; gap: 3vmin; }
+.mz-grid {
+  display: grid; gap: 2px; background: #8B7355; padding: 4px;
+  border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+.mz-cell {
+  aspect-ratio: 1/1; width: min(9vmin, 44px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: min(5vmin, 24px); border-radius: 4px;
+  transition: background 0.15s;
+}
+.mz-cell.path { background: #A5D6A7; }
+.mz-cell.wall { background: #BDBDBD; }
+.mz-cell.player { background: #FFE082; }
+.mz-cell.end { background: #FFD54F; }
+.mz-controls {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2.5vmin; width: min(60vw, 260px);
+}
+.mz-btn {
+  font-size: 8vmin; padding: 2vmin;
+  border-radius: 16px; background: #FFD93D;
+  box-shadow: 0 5px 0 #E0B400;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: transform 0.1s;
+}
+.mz-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #E0B400; }
+.mz-btn.up { grid-column: 2; }
+.mz-btn.left { grid-column: 1; grid-row: 2; }
+.mz-btn.down { grid-column: 2; grid-row: 2; }
+.mz-btn.right { grid-column: 3; grid-row: 2; }
+
+/* ===== 游戏6：形状拼图 ===== */
+.sp-board {
+  background: rgba(255,255,255,0.8); border: 4px dashed #bbb;
+  border-radius: 24px; padding: 4vmin;
+  width: min(80vw, 380px);
+  min-height: 26vmin;
+  display: flex; align-items: center; justify-content: center;
+}
+.sp-slots { display: grid; gap: 3vmin; width: 100%; }
+.sp-slot {
+  aspect-ratio: 1/1; border: 3px dashed #999; border-radius: 14px;
+  background: #f5f0e6;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 7vmin; color: #aaa;
+  transition: background 0.3s, border-color 0.3s;
+  min-height: 14vmin;
+}
+.sp-slot.sp-filled { border-style: solid; border-color: #FFD700; background: #FFF8E1; }
+.sp-slot.sp-filled .sp-slot-q { display: none; }
+.sp-placed { font-size: 9vmin; animation: pop 0.4s ease; }
+.sp-tray {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 3vmin; padding: 4vmin;
+}
+.sp-piece {
+  width: 18vmin; max-width: 84px; aspect-ratio: 1/1;
+  background: #fff; border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9vmin; cursor: grab;
+  touch-action: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.sp-piece.rotated { transform: rotate(15deg); }
+.sp-piece.sp-used { opacity: 0.25; }
+.sp-piece.sp-ghost {
+  position: fixed; z-index: 9990; pointer-events: none;
+  opacity: 0.9; transform: scale(1.1);
+}
+
+/* ===== 游戏7：打地鼠 ===== */
+.wm-status {
+  display: flex; justify-content: space-between;
+  width: min(84vw, 360px); padding: 1vmin 2vmin;
+  font-size: 5vmin;
+}
+.wm-grid {
+  display: grid; gap: 3vmin; padding: 3vmin;
+  width: min(84vw, 360px);
+  background: linear-gradient(180deg, #C8E6C9, #A5D6A7);
+  border-radius: 24px;
+}
+.wm-hole {
+  aspect-ratio: 1/1;
+  background: radial-gradient(circle at 50% 30%, #8D6E63, #5D4037);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 6px 10px rgba(0,0,0,0.4);
+  overflow: visible;
+  cursor: pointer;
+  position: relative;
+}
+.wm-animal {
+  font-size: 7vmin;
+  transform: translateY(120%);
+  transition: transform 0.25s ease;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+}
+.wm-animal.up { transform: translateY(0); }
+.wm-animal.hit { animation: pop 0.4s ease; }
+
+/* ===== 游戏8：规律侦探 ===== */
+.pd-strip {
+  display: flex; gap: 2vmin; flex-wrap: wrap; justify-content: center;
+  padding: 3vmin;
+}
+.pd-cell {
+  width: 12vmin; max-width: 60px; aspect-ratio: 1/1;
+  background: #fff; border-radius: 14px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6.5vmin;
+}
+.pd-q { background: #FFF3E0; border: 3px dashed #FFB74D; }
+.pd-q.pd-correct { border-style: solid; border-color: #6BCB77; background: #E8F5E9; animation: pop 0.4s ease; }
+.pd-cell.pd-flash { animation: pdFlash 0.5s ease; }
+@keyframes pdFlash {
+  0% { background: #FFD93D; transform: scale(1.15); }
+  100% { background: #fff; transform: scale(1); }
+}
+.pd-options {
+  display: flex; gap: 3vmin; flex-wrap: wrap; justify-content: center;
+  padding: 3vmin;
+}
+.pd-opt {
+  width: 14vmin; max-width: 68px; aspect-ratio: 1/1;
+  font-size: 7vmin; border-radius: 50%;
+  border: 3px solid #ddd;
+}
+.pd-opt.pd-wrong { filter: grayscale(1); opacity: 0.6; }
+
+/* ===== 游戏9：接水果 ===== */
+.fc-rainbow {
+  width: min(70vw, 300px); height: 3vmin; min-height: 14px;
+  background: #eee; border-radius: 8px; overflow: hidden;
+  margin: 2vmin auto; flex: 0 0 auto;
+}
+.fc-rainbow-fill {
+  display: block; height: 100%; width: 0%;
+  background: linear-gradient(90deg, #FF6B6B, #FFD93D, #6BCB77, #4A90D9, #B388FF);
+  border-radius: 8px; transition: width 0.3s;
+}
+.fc-stage {
+  flex: 1 1 auto; width: 100%; position: relative;
+  overflow: hidden;
+}
+.fc-fruit {
+  position: absolute; bottom: 0;
+  will-change: transform;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+.fc-fruit.bomb { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)) brightness(0.85); }
+.fc-pan {
+  position: relative; margin: 0 auto 3vmin;
+  font-size: min(16vmin, 72px);
+  transform: translateX(-50%);
+  cursor: grab; touch-action: none;
+  transition: transform 0.1s;
+}
+.fc-pan.fc-bounce { animation: bouncePlate 0.3s ease; }
+
+/* ===== 游戏10：听声音找动物 ===== */
+.so-player { text-align: center; position: relative; padding: 2vmin; }
+.so-q {
+  font-size: 14vmin; margin: 2vmin auto;
+  animation: float 2s ease-in-out infinite;
+}
+.so-q.so-playing { animation: soPulse 0.5s ease infinite; }
+@keyframes soPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+.so-wave {
+  position: absolute; inset: 0; margin: auto;
+  width: 20vmin; height: 20vmin; border-radius: 50%;
+  border: 4px solid rgba(107,203,119,0.4);
+  animation: soWave 1.4s ease-out infinite;
+}
+@keyframes soWave {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.so-replay {
+  position: absolute; top: 2vmin; right: 4vmin;
+  font-size: 7vmin; padding: 1.5vmin;
+  background: rgba(255,255,255,0.85);
+  border-radius: 50%; cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+.so-options {
+  display: flex; gap: 3vmin; flex-wrap: wrap; justify-content: center;
+  padding: 3vmin;
+}
+.so-opt {
+  width: 16vmin; max-width: 76px; aspect-ratio: 1/1;
+  font-size: 8vmin; border-radius: 50%;
+  position: relative;
+}
+.so-opt.so-dim { opacity: 0.3; filter: grayscale(0.6); }
+.so-opt.so-correct {
+  border-color: #FFD700; box-shadow: 0 0 24px rgba(255,215,0,0.8);
+  animation: pop 0.5s ease;
+}
+.so-stars { position: absolute; font-size: 4vmin; top: -2vmin; right: -2vmin; }
+

@@ -1,0 +1,62 @@
+{
+    "logs": [
+        {
+            "outputFile": "F:\\code\\gamePro\\androidPro\\app\\build\\intermediates\\incremental\\mergeReleaseResources\\merged.dir\\values\\values.xml",
+            "map": [
+                {
+                    "source": "F:\\code\\gamePro\\androidPro\\app\\src\\main\\res\\values\\colors.xml",
+                    "from": {
+                        "startLines": "3,2,7,5,6,4,8",
+                        "startColumns": "4,4,4,4,4,4,4",
+                        "startOffsets": "98,55,282,188,235,139,322",
+                        "endColumns": "40,42,39,46,46,48,39",
+                        "endOffsets": "134,93,317,230,277,183,357"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8",
+                        "startColumns": "4,4,4,4,4,4,4",
+                        "startOffsets": "55,96,139,179,226,273,322",
+                        "endColumns": "40,42,39,46,46,48,39",
+                        "endOffsets": "91,134,174,221,268,317,357"
+                    }
+                },
+                {
+                    "source": "F:\\code\\gamePro\\androidPro\\app\\src\\main\\res\\values\\themes.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "7",
+                        "endColumns": "12",
+                        "endOffsets": "418"
+                    },
+                    "to": {
+                        "startLines": "10",
+                        "startColumns": "4",
+                        "startOffsets": "404",
+                        "endLines": "15",
+                        "endColumns": "12",
+                        "endOffsets": "767"
+                    }
+                },
+                {
+                    "source": "F:\\code\\gamePro\\androidPro\\app\\src\\main\\res\\values\\strings.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "41",
+                        "endOffsets": "92"
+                    },
+                    "to": {
+                        "startLines": "9",
+                        "startColumns": "4",
+                        "startOffsets": "362",
+                        "endColumns": "41",
+                        "endOffsets": "399"
+                    }
+                }
+            ]
+        }
+    ]
+}
